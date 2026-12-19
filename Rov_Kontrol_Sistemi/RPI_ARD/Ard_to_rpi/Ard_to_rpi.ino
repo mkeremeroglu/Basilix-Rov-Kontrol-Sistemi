@@ -18,6 +18,8 @@ const int PIN[8] = {3, 4, 2, 5, 7, 9, 11, 13};
 
 Servo kol;
 
+Servo isik;
+
 Adafruit_BME280 bme;
 
 int motor[8] = {0};            // şu an uygulanan değerler
@@ -38,6 +40,8 @@ void setup() {
   bno.setExtCrystalUse(true); 
 
   kol.attach(6);
+
+  isik.attach(8);
 
   delay(3000);                        // ESC'ler sinyali tanısın
 }
