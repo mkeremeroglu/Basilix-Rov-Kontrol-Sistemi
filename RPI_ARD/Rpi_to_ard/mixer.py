@@ -1,5 +1,5 @@
 """
-mixing.py
+mixer.py
 Eksen komutlarını (-1..+1) motor değerlerine (-1..+1) çevirir.
 
 İşaretler:

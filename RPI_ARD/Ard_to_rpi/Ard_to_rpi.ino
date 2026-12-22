@@ -1,51 +1,133 @@
 #include <ArduinoJson.h>
 #include <Servo.h>
+#include <Wire.h>
+#include <Adafruit_Sensor.h>
+#include <Adafruit_BME280.h>
+#include <Adafruit_BNO055.h>
+#include <utility/imumaths.h>
+#include "MS5837.h"
 
-Servo esc[8];
-const int PIN[8] = {3, 4, 2, 5, 7, 9, 11, 13};
+Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire);
+Adafruit_BME280 bme;
+MS5837 ms5837;
 
-int motor[8] = {0};            // şu an uygulanan değerler
-unsigned long sonPaket = 0;    // en son komutun geldiği an
+Servo esc[6];
+const int PIN[6] = {3, 4, 2, 5, 7, 9};
+Servo kol;
+
+bool bno_ok = false, bme_ok = false, ms_ok = false;
+
+float hedef[6];                 // Pi'nin istediği değerler (-100..100)
+float uyg[6];                   // ESC'ye uygulanan (rampadan geçmiş) değerler
+const float MAX_HIZ = 200.0;    // rampa hızı, yüzde/saniye
+
+unsigned long sonRampa = 0;
+unsigned long sonPaket = 0;     // son motor komutunun geldiği an
 unsigned long sonTel = 0;
+unsigned long sonDerinlik = 0;
+float derinlik = 0;
 
 char tampon[128];
 int konum = 0;
+bool tasma = false;             // satır tampona sığmadıysa tamamı atılır
+bool engine_arm = false;
 
 void setup() {
   Serial.begin(115200);
-  for (int i = 0; i < 8; i++) {
+  Wire.begin();
+
+  for (int i = 0; i < 6; i++) {
     esc[i].attach(PIN[i]);
     esc[i].writeMicroseconds(1500);   // dur
   }
+  kol.attach(6);
+
+  // Sonuçlar telemetride gider; seri hatta düz metin yazılmaz
+  bno_ok = bno.begin();
+  if (bno_ok) bno.setExtCrystalUse(true);
+  bme_ok = bme.begin(0x77);
+  ms_ok = ms5837.init();
+  if (ms_ok) {
+    ms5837.setModel(MS5837::MS5837_30BA);   // init'ten sonra
+    ms5837.setFluidDensity(997);            // tatlı su
+  }
+
   delay(3000);                        // ESC'ler sinyali tanısın
+  sonRampa = millis();
 }
 
 void loop() {
   seriOku();
 
-  // Bağlantı koptuysa hepsini durdur
+  // Bağlantı koptuysa durdur ve DISARM
   if (millis() - sonPaket > 500) {
-    for (int i = 0; i < 8; i++) motor[i] = 0;
+    for (int i = 0; i < 6; i++) hedef[i] = 0;
+    engine_arm = false;
   }
 
-  // Değerleri ESC'lere uygula
-  for (int i = 0; i < 8; i++) {
-    esc[i].map(motor[i],-100,100,1100,1900)
+  if (engine_arm) {
+    rampaUygula();
+  } else {
+    for (int i = 0; i < 6; i++) uyg[i] = 0;   // rampasız, anında dur
+    sonRampa = millis();
   }
 
-  // Her 50 ms'de telemetri gönder
+  for (int i = 0; i < 6; i++) {
+    esc[i].writeMicroseconds(map((int)round(uyg[i]), -100, 100, 1100, 1900));
+  }
+
+  if (ms_ok && millis() - sonDerinlik >= 200) {
+    sonDerinlik = millis();
+    ms5837.read();
+    derinlik = ms5837.depth();
+  }
+
   if (millis() - sonTel >= 50) {
     sonTel = millis();
-
-    JsonDocument doc;
-    doc["t"] = "tel";
-    // doc["h"] = heading; doc["d"] = derinlik; ... sensörler burada
-    JsonArray o = doc["o"].to<JsonArray>();
-    for (int i = 0; i < 8; i++) o.add(motor[i]);
-
-    serializeJson(doc, Serial);
-    Serial.println();
+    telemetriGonder();
   }
+}
+
+void telemetriGonder() {
+  JsonDocument doc;
+  doc["t"] = "tel";
+
+  // Sensör yoksa veya okunamıyorsa null gider
+  doc["s"] = nullptr;
+  doc["p"] = nullptr;
+  doc["n"] = nullptr;
+  if (bme_ok) {
+    float sicaklik = bme.readTemperature();
+    float basinc = bme.readPressure() / 100.0F;
+    float nem = bme.readHumidity();
+    if (!isnan(sicaklik)) doc["s"] = sicaklik;
+    if (!isnan(basinc))   doc["p"] = basinc;
+    if (!isnan(nem))      doc["n"] = nem;
+  }
+
+  doc["x"] = nullptr;
+  doc["y"] = nullptr;
+  doc["z"] = nullptr;
+  if (bno_ok) {
+    sensors_event_t yon;
+    bno.getEvent(&yon, Adafruit_BNO055::VECTOR_EULER);
+    doc["x"] = yon.orientation.x;
+    doc["y"] = yon.orientation.y;
+    doc["z"] = yon.orientation.z;
+  }
+
+  if (ms_ok) doc["d"] = derinlik;
+  else       doc["d"] = nullptr;
+
+  doc["k"] = kol.read();
+  doc["a"] = engine_arm;
+  doc["up"] = millis();
+
+  JsonArray o = doc["o"].to<JsonArray>();
+  for (int i = 0; i < 6; i++) o.add((int)round(uyg[i]));
+
+  serializeJson(doc, Serial);
+  Serial.println();
 }
 
 void seriOku() {
@@ -54,16 +136,51 @@ void seriOku() {
     if (c == '\n') {
       tampon[konum] = '\0';
       konum = 0;
-
-      JsonDocument doc;
-      if (!deserializeJson(doc, tampon) && doc["m"].is<JsonArray>()) {
-        for (int i = 0; i < 8; i++) {
-          motor[i] = constrain((int)doc["m"][i], -100, 100);
-        }
-        sonPaket = millis();
-      }
-    } else if (c != '\r' && konum < (int)sizeof(tampon) - 1) {
-      tampon[konum++] = c;
+      if (!tasma) paketiIsle();
+      tasma = false;
+    } else if (c != '\r') {
+      if (konum < (int)sizeof(tampon) - 1) tampon[konum++] = c;
+      else tasma = true;
     }
+  }
+}
+
+void paketiIsle() {
+  JsonDocument doc;
+  if (deserializeJson(doc, tampon)) return;   // bozuk paket
+
+  if (doc["m"].is<JsonArray>()) {             // motorlar
+    for (int i = 0; i < 6; i++) hedef[i] = constrain((int)doc["m"][i], -100, 100);
+    sonPaket = millis();
+  }
+
+  if (doc["k"].is<int>()) {                   // kol servosu
+    kol.write(constrain((int)doc["k"], 0, 180));
+  }
+
+  if (doc["a"].is<int>()) {                   // ARM / DISARM
+    if ((int)doc["a"] == 0) {
+      engine_arm = false;
+      for (int i = 0; i < 6; i++) hedef[i] = 0;
+    } else {
+      bool notr = true;
+      for (int i = 0; i < 6; i++) if (abs(hedef[i]) > 5) notr = false;
+      if (notr && millis() - sonPaket < 500) engine_arm = true;
+    }
+  }
+}
+
+void rampaUygula() {
+  unsigned long simdi = millis();
+  float dt = (simdi - sonRampa) / 1000.0;
+  sonRampa = simdi;
+  if (dt > 0.1) dt = 0.1;               // takılma sonrası sıçramayı önle
+  float adim = MAX_HIZ * dt;
+
+  for (int i = 0; i < 6; i++) {
+    float fark = hedef[i] - uyg[i];
+    if (fark > adim)       uyg[i] += adim;
+    else if (fark < -adim) uyg[i] -= adim;
+    else                   uyg[i] = hedef[i];
   }
 }
