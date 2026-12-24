@@ -1,2 +1,4 @@
-pygame
+pygame-ce
 opencv-python
+PyQt6
+numpy

@@ -20,12 +20,14 @@ bool bno_ok = false, bme_ok = false, ms_ok = false;
 float hedef[6];                 // Pi'nin istediği değerler (-100..100)
 float uyg[6];                   // ESC'ye uygulanan (rampadan geçmiş) değerler
 const float MAX_HIZ = 200.0;    // rampa hızı, yüzde/saniye
+const int GAZ_SINIRI = 60;      // Pi hata yapsa da aşılamayan üst sınır (mixer.py ile aynı)
 
 unsigned long sonRampa = 0;
 unsigned long sonPaket = 0;     // son motor komutunun geldiği an
 unsigned long sonTel = 0;
 unsigned long sonDerinlik = 0;
 float derinlik = 0;
+bool derinlik_ok = false;       // son okuma başarılı mı
 
 char tampon[128];
 int konum = 0;
@@ -53,6 +55,10 @@ void setup() {
   }
 
   delay(3000);                        // ESC'ler sinyali tanısın
+
+  // I2C hattı takılırsa (su, kopuk kablo) Wire sonsuza kadar bekler; loop durur,
+  // failsafe çalışmaz ve ESC'ler son gazda kalır. 10 ms sonra vazgeçsin.
+  Wire.setWireTimeout(10000, true);
   sonRampa = millis();
 }
 
@@ -78,8 +84,12 @@ void loop() {
 
   if (ms_ok && millis() - sonDerinlik >= 200) {
     sonDerinlik = millis();
+    Wire.clearWireTimeoutFlag();
     ms5837.read();
-    derinlik = ms5837.depth();
+    float yeni = ms5837.depth();
+    // Kopuk sensör anlamsız sayı üretir; akla yatmayan değeri okunamadı say
+    derinlik_ok = !Wire.getWireTimeoutFlag() && yeni > -3 && yeni < 60;
+    if (derinlik_ok) derinlik = yeni;
   }
 
   if (millis() - sonTel >= 50) {
@@ -111,12 +121,16 @@ void telemetriGonder() {
   if (bno_ok) {
     sensors_event_t yon;
     bno.getEvent(&yon, Adafruit_BNO055::VECTOR_EULER);
-    doc["x"] = yon.orientation.x;
-    doc["y"] = yon.orientation.y;
-    doc["z"] = yon.orientation.z;
+    // Sensör kopar ya da resetlenirse üç açı da tam 0 okunur. Bunu "kuzeye bakıyor"
+    // diye göndermek yön kilidini yanıltır; null kalsın.
+    if (yon.orientation.x != 0 || yon.orientation.y != 0 || yon.orientation.z != 0) {
+      doc["x"] = yon.orientation.x;
+      doc["y"] = yon.orientation.y;
+      doc["z"] = yon.orientation.z;
+    }
   }
 
-  if (ms_ok) doc["d"] = derinlik;
+  if (derinlik_ok) doc["d"] = derinlik;
   else       doc["d"] = nullptr;
 
   doc["k"] = kol.read();
@@ -150,7 +164,7 @@ void paketiIsle() {
   if (deserializeJson(doc, tampon)) return;   // bozuk paket
 
   if (doc["m"].is<JsonArray>()) {             // motorlar
-    for (int i = 0; i < 6; i++) hedef[i] = constrain((int)doc["m"][i], -100, 100);
+    for (int i = 0; i < 6; i++) hedef[i] = constrain((int)doc["m"][i], -GAZ_SINIRI, GAZ_SINIRI);
     sonPaket = millis();
   }
 

@@ -1,0 +1,1770 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Pencere</class>
+ <widget class="QMainWindow" name="Pencere">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>860</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>BASİLİX ROV Kontrol Merkezi</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+QWidget { background:#3b3b3b; color:#f2f2f2; font-family:'Bahnschrift','Segoe UI'; font-size:13px; }
+QFrame[tur="panel"] { background:qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #4a4a4a, stop:1 #343434);
+    border:2px solid; border-color:#6e6e6e #1e1e1e #1e1e1e #6e6e6e; border-radius:3px; }
+QLabel { background:transparent; border:0; }
+QLabel[tur="baslik"] { font-size:15px; font-weight:bold; }
+QLabel[tur="ad"] { color:#c4c4c4; font-size:12px; }
+QLabel[tur="deger"] { background:#050505; color:#5dff3b; border:1px solid #6a6a6a;
+    font-size:17px; font-weight:bold; padding:2px 6px; }
+QLabel[tur="buyuk"] { background:#050505; color:#5dff3b; border:1px solid #6a6a6a;
+    font-size:25px; font-weight:bold; padding:3px 6px; }
+QLabel[tur="kutu"] { background:#2a2a2a; color:#9a9a9a; border:1px solid #161616;
+    font-size:12px; font-weight:bold; padding:5px 8px; }
+QLabel[durum="iyi"] { background:#1f5a17; color:#d9ffd0; }
+QLabel[durum="uyari"] { background:#ffa733; color:#1a1000; }
+QLabel[durum="alarm"] { background:#d8231a; color:#ffffff; }
+QPushButton { background:qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #6b6b6b, stop:1 #454545);
+    border:2px solid; border-color:#8a8a8a #1e1e1e #1e1e1e #8a8a8a; border-radius:3px;
+    padding:7px 10px; font-weight:bold; }
+QPushButton:hover { background:#777777; }
+QPushButton:pressed { background:#333333; border-color:#1e1e1e #8a8a8a #8a8a8a #1e1e1e; }
+QPushButton:focus { border-color:#f2f2f2; }
+QPushButton:disabled { background:#3d3d3d; color:#808080; }
+QPushButton:checked { background:#ffa733; color:#1a1000; }
+QScrollArea { border:1px solid #6a6a6a; }
+QPushButton#gorev_baslat_btn:enabled { background:#1f7a17; }
+QPushButton#arm_btn:enabled { background:#1f7a17; }
+QPushButton#arm_btn:pressed { background:#5dff3b; color:#0b2006; }
+QPushButton#dur_btn { background:#d8231a; color:white; font-size:20px; }
+QPushButton#dur_btn:pressed { background:#8f120c; }
+QLineEdit { background:#050505; color:#ffa733; border:1px solid #6a6a6a; font-size:17px; padding:4px; }
+QDoubleSpinBox:disabled, QSpinBox:disabled { color:#8d8d8d; }
+QDoubleSpinBox, QSpinBox { background:#050505; color:#ffa733; border:1px solid #6a6a6a;
+    font-size:17px; font-weight:bold; padding:3px; }
+</string>
+  </property>
+  <widget class="QWidget" name="merkez">
+   <layout class="QVBoxLayout" name="ana" stretch="0,1,0">
+    <property name="leftMargin">
+     <number>8</number>
+    </property>
+    <property name="topMargin">
+     <number>8</number>
+    </property>
+    <property name="rightMargin">
+     <number>8</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
+    <property name="spacing">
+     <number>6</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="ust">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="ad_label">
+        <property name="text">
+         <string>BASİLİX</string>
+        </property>
+        <property name="styleSheet">
+         <string>font-size:24px; font-weight:bold;</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="baglanti_lbl">
+        <property name="text">
+         <string>BAĞLANTI YOK</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>120</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="tur" stdset="0">
+         <string>kutu</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="arm_lbl">
+        <property name="text">
+         <string>ARM BİLİNMİYOR</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>130</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="tur" stdset="0">
+         <string>kutu</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="mod_lbl">
+        <property name="text">
+         <string>MANUEL</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>150</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="tur" stdset="0">
+         <string>kutu</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="sekme_pilot_btn">
+        <property name="text">
+         <string>Pilot</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+        <property name="autoExclusive">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="sekme_otonom_btn">
+        <property name="text">
+         <string>Otonom Seyir</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoExclusive">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="ust_bosluk">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="sure_label">
+        <property name="text">
+         <string>00:00</string>
+        </property>
+        <property name="styleSheet">
+         <string>font-size:24px; font-weight:bold; color:#ffa733;</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="sure_btn">
+        <property name="text">
+         <string>Süreyi başlat</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="baglan_btn">
+        <property name="text">
+         <string>Bağlan</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="sayfalar">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="pilot_sayfa">
+       <layout class="QHBoxLayout" name="govde" stretch="0,1,0">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <item>
+         <widget class="QWidget" name="sol_panel">
+          <property name="minimumSize">
+           <size>
+            <width>285</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>285</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="sol" stretch="3,2">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="denge_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="denge_panel_v" stretch="0,1,0">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="denge_panel_baslik">
+                <property name="text">
+                 <string>Denge</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Ufuk" name="ufuk">
+                <property name="minimumSize">
+                 <size>
+                  <width>200</width>
+                  <height>130</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="kadranlar">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="Kadran" name="roll_kadran">
+                  <property name="minimumSize">
+                   <size>
+                    <width>110</width>
+                    <height>92</height>
+                   </size>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="Kadran" name="pitch_kadran">
+                  <property name="minimumSize">
+                   <size>
+                    <width>110</width>
+                    <height>92</height>
+                   </size>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="derinlik_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="derinlik_panel_v" stretch="0,1">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="derinlik_panel_baslik">
+                <property name="text">
+                 <string>Derinlik</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="derinlik_govde" stretch="1,2">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="DerinlikGostergesi" name="derinlik_gosterge">
+                  <property name="minimumSize">
+                   <size>
+                    <width>84</width>
+                    <height>120</height>
+                   </size>
+                  </property>
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="derinlik_sag">
+                  <property name="leftMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="d_deger">
+                    <property name="text">
+                     <string>--</string>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="tur" stdset="0">
+                     <string>buyuk</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="derinlik_sifirla_btn">
+                    <property name="text">
+                     <string>Yüzeyde sıfırla</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Araç yüzeydeyken ve DISARM iken derinliği 0 yapar</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="derinlik_sp_satir" stretch="0,1">
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="spacing">
+                     <number>6</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="derinlik_sp_ad">
+                      <property name="text">
+                       <string>Hedef</string>
+                      </property>
+                      <property name="tur" stdset="0">
+                       <string>ad</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QDoubleSpinBox" name="derinlik_sp">
+                      <property name="focusPolicy">
+                       <enum>Qt::ClickFocus</enum>
+                      </property>
+                      <property name="keyboardTracking">
+                       <bool>false</bool>
+                      </property>
+                      <property name="maximum">
+                       <double>50.0</double>
+                      </property>
+                      <property name="singleStep">
+                       <double>0.1</double>
+                      </property>
+                      <property name="suffix">
+                       <string> m</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="derinlik_btn_satir" stretch="1,1">
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="spacing">
+                     <number>6</number>
+                    </property>
+                    <item>
+                     <widget class="QPushButton" name="derinlik_al_btn">
+                      <property name="text">
+                       <string>Şimdiki</string>
+                      </property>
+                      <property name="toolTip">
+                       <string>Hedefi şu anki değere getir</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QPushButton" name="derinlik_btn">
+                      <property name="text">
+                       <string>Kilitle</string>
+                      </property>
+                      <property name="checkable">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="Video" name="video">
+          <property name="minimumSize">
+           <size>
+            <width>560</width>
+            <height>320</height>
+           </size>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="sag_panel">
+          <property name="minimumSize">
+           <size>
+            <width>285</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>285</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="sag" stretch="1,0,0">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="motor_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="motor_panel_v" stretch="0,1">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="motor_panel_baslik">
+                <property name="text">
+                 <string>Motorlar (%)</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Motorlar" name="motorlar">
+                <property name="minimumSize">
+                 <size>
+                  <width>250</width>
+                  <height>190</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="yon_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="yon_panel_v">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="yon_panel_baslik">
+                <property name="text">
+                 <string>Yön</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yon_ust" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="x_deger">
+                  <property name="text">
+                   <string>--</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>buyuk</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="yon_btn">
+                  <property name="text">
+                   <string>Yönü kilitle</string>
+                  </property>
+                  <property name="checkable">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yon_sp_satir" stretch="0,1,0">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="yon_sp_ad">
+                  <property name="text">
+                   <string>Hedef</string>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>ad</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QSpinBox" name="yon_sp">
+                  <property name="focusPolicy">
+                   <enum>Qt::ClickFocus</enum>
+                  </property>
+                  <property name="keyboardTracking">
+                   <bool>false</bool>
+                  </property>
+                  <property name="maximum">
+                   <number>359</number>
+                  </property>
+                  <property name="wrapping">
+                   <bool>true</bool>
+                  </property>
+                  <property name="suffix">
+                   <string>°</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="yon_al_btn">
+                  <property name="text">
+                   <string>Şimdiki</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Hedefi şu anki değere getir</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="alarm_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="alarm_panel_v">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="alarm_panel_baslik">
+                <property name="text">
+                 <string>Alarmlar</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QGridLayout" name="alarm_izgara">
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item row="0" column="0">
+                 <widget class="QLabel" name="al_baglanti">
+                  <property name="text">
+                   <string>BAĞLANTI</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QLabel" name="al_kamera">
+                  <property name="text">
+                   <string>KAMERA</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="al_kumanda">
+                  <property name="text">
+                   <string>KUMANDA</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLabel" name="al_imu">
+                  <property name="text">
+                   <string>YÖN SENSÖRÜ</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="al_derinlik">
+                  <property name="text">
+                   <string>DERİNLİK SENS.</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QLabel" name="al_ortam">
+                  <property name="text">
+                   <string>ORTAM SENS.</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0">
+                 <widget class="QLabel" name="al_sicaklik">
+                  <property name="text">
+                   <string>İÇ SICAKLIK</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <widget class="QLabel" name="al_nem">
+                  <property name="text">
+                   <string>İÇ NEM</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="tur" stdset="0">
+                   <string>kutu</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="otonom_sayfa">
+       <layout class="QHBoxLayout" name="otonom_govde" stretch="0,1,0">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <item>
+         <widget class="QWidget" name="palet_panel_dis">
+          <property name="minimumSize">
+           <size>
+            <width>285</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>285</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="palet_dis_v">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="palet_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="palet_panel_v" stretch="0,1,0">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="palet_panel_baslik">
+                <property name="text">
+                 <string>Bloklar</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Palet" name="palet"/>
+              </item>
+              <item>
+               <widget class="QLabel" name="palet_ipucu">
+                <property name="text">
+                 <string>Tıkla: sona ekle
+Sürükle: istediğin yere bırak</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>ad</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="gorev_panel">
+          <property name="tur" stdset="0">
+           <string>panel</string>
+          </property>
+          <layout class="QVBoxLayout" name="gorev_panel_v" stretch="0,1">
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <property name="spacing">
+            <number>5</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="gorev_panel_baslik">
+             <property name="text">
+              <string>Görev</string>
+             </property>
+             <property name="tur" stdset="0">
+              <string>baslik</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="gorev_kaydir">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="GorevAlani" name="gorev_alani"/>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="gorev_sag">
+          <property name="minimumSize">
+           <size>
+            <width>285</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>285</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="gorev_sag_v" stretch="0,0,1">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="gorev_durum_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="gorev_durum_panel_v">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="gorev_durum_panel_baslik">
+                <property name="text">
+                 <string>Görev durumu</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="gorev_durum_lbl">
+                <property name="text">
+                 <string>HAZIR DEĞİL</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>kutu</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="gorev_bilgi_lbl">
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeft|Qt::AlignTop</set>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>90</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="gorev_baslat_btn">
+                <property name="text">
+                 <string>Görevi başlat</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>48</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="gorev_durdur_btn">
+                <property name="text">
+                 <string>Görevi durdur</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>40</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="gorev_dosya_panel">
+             <property name="tur" stdset="0">
+              <string>panel</string>
+             </property>
+             <layout class="QVBoxLayout" name="gorev_dosya_panel_v">
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="gorev_dosya_panel_baslik">
+                <property name="text">
+                 <string>Görev dosyası</string>
+                </property>
+                <property name="tur" stdset="0">
+                 <string>baslik</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="gorev_dosya_satir">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="QPushButton" name="gorev_ac_btn">
+                  <property name="text">
+                   <string>Aç</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="gorev_kaydet_btn">
+                  <property name="text">
+                   <string>Kaydet</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QPushButton" name="gorev_temizle_btn">
+                <property name="text">
+                 <string>Tümünü sil</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QWidget" name="gorev_bosluk">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="alt_panel">
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>140</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="alt" stretch="0,1,1,0">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="komut_panel">
+         <property name="tur" stdset="0">
+          <string>panel</string>
+         </property>
+         <layout class="QVBoxLayout" name="komut_panel_v" stretch="0,1">
+          <property name="leftMargin">
+           <number>8</number>
+          </property>
+          <property name="topMargin">
+           <number>8</number>
+          </property>
+          <property name="rightMargin">
+           <number>8</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
+          <property name="spacing">
+           <number>5</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="komut_panel_baslik">
+            <property name="text">
+             <string>Motor izni</string>
+            </property>
+            <property name="tur" stdset="0">
+             <string>baslik</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="komut_satir">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QPushButton" name="arm_btn">
+              <property name="text">
+               <string>ARM
+(1 sn basılı tut)</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>125</width>
+                <height>60</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="disarm_btn">
+              <property name="text">
+               <string>DISARM</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>110</width>
+                <height>60</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="telemetri_panel">
+         <property name="tur" stdset="0">
+          <string>panel</string>
+         </property>
+         <layout class="QVBoxLayout" name="telemetri_panel_v" stretch="0,1">
+          <property name="leftMargin">
+           <number>8</number>
+          </property>
+          <property name="topMargin">
+           <number>8</number>
+          </property>
+          <property name="rightMargin">
+           <number>8</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
+          <property name="spacing">
+           <number>5</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="telemetri_ust">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="telemetri_panel_baslik">
+              <property name="text">
+               <string>Telemetri</string>
+              </property>
+              <property name="tur" stdset="0">
+               <string>baslik</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="telemetri_bosluk">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>10</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="kol_btn">
+              <property name="text">
+               <string>Kolu aç</string>
+              </property>
+              <property name="toolTip">
+               <string>Robot kolu aç / kapat (kumandada A)</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>0</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QGridLayout" name="telemetri_izgara">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="s_ad">
+              <property name="text">
+               <string>İç sıcaklık</string>
+              </property>
+              <property name="tur" stdset="0">
+               <string>ad</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLabel" name="p_ad">
+              <property name="text">
+               <string>İç basınç</string>
+              </property>
+              <property name="tur" stdset="0">
+               <string>ad</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="2">
+             <widget class="QLabel" name="n_ad">
+              <property name="text">
+               <string>İç nem</string>
+              </property>
+              <property name="tur" stdset="0">
+               <string>ad</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="3">
+             <widget class="QLabel" name="k_ad">
+              <property name="text">
+               <string>Kol açısı</string>
+              </property>
+              <property name="tur" stdset="0">
+               <string>ad</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="4">
+             <widget class="QLabel" name="yas_ad">
+              <property name="text">
+               <string>Veri yaşı</string>
+              </property>
+              <property name="tur" stdset="0">
+               <string>ad</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="s_deger">
+              <property name="text">
+               <string>--</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>84</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="tur" stdset="0">
+               <string>deger</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLabel" name="p_deger">
+              <property name="text">
+               <string>--</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>84</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="tur" stdset="0">
+               <string>deger</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="2">
+             <widget class="QLabel" name="n_deger">
+              <property name="text">
+               <string>--</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>84</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="tur" stdset="0">
+               <string>deger</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="3">
+             <widget class="QLabel" name="k_deger">
+              <property name="text">
+               <string>--</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>84</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="tur" stdset="0">
+               <string>deger</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="4">
+             <widget class="QLabel" name="yas_deger">
+              <property name="text">
+               <string>--</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>84</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="tur" stdset="0">
+               <string>deger</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="kumanda_panel">
+         <property name="tur" stdset="0">
+          <string>panel</string>
+         </property>
+         <layout class="QVBoxLayout" name="kumanda_panel_v" stretch="0,1">
+          <property name="leftMargin">
+           <number>8</number>
+          </property>
+          <property name="topMargin">
+           <number>8</number>
+          </property>
+          <property name="rightMargin">
+           <number>8</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
+          <property name="spacing">
+           <number>5</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="kumanda_panel_baslik">
+            <property name="text">
+             <string>Kumanda</string>
+            </property>
+            <property name="tur" stdset="0">
+             <string>baslik</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="Kumanda" name="kumanda">
+            <property name="minimumSize">
+             <size>
+              <width>260</width>
+              <height>84</height>
+             </size>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="dur_btn">
+         <property name="text">
+          <string>ACİL DURDUR
+(Esc)</string>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>190</width>
+           <height>90</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Video</class>
+   <extends>QWidget</extends>
+   <header>gostergeler</header>
+  </customwidget>
+  <customwidget>
+   <class>Ufuk</class>
+   <extends>QWidget</extends>
+   <header>gostergeler</header>
+  </customwidget>
+  <customwidget>
+   <class>Kadran</class>
+   <extends>QWidget</extends>
+   <header>gostergeler</header>
+  </customwidget>
+  <customwidget>
+   <class>DerinlikGostergesi</class>
+   <extends>QWidget</extends>
+   <header>gostergeler</header>
+  </customwidget>
+  <customwidget>
+   <class>Motorlar</class>
+   <extends>QWidget</extends>
+   <header>gostergeler</header>
+  </customwidget>
+  <customwidget>
+   <class>Kumanda</class>
+   <extends>QWidget</extends>
+   <header>gostergeler</header>
+  </customwidget>
+  <customwidget>
+   <class>Palet</class>
+   <extends>QWidget</extends>
+   <header>gorev_editor</header>
+  </customwidget>
+  <customwidget>
+   <class>GorevAlani</class>
+   <extends>QWidget</extends>
+   <header>gorev_editor</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

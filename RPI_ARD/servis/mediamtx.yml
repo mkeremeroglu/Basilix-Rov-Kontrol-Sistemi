@@ -1,0 +1,8 @@
+# Sadece RTSP açık. Kamera yayını rtsp://<Pi IP>:8554/rov adresinde.
+rtspAddress: :8554
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+paths:
+  rov:

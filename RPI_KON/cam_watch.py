@@ -12,6 +12,11 @@ import cv2
 RTSP_ADRES = "rtsp://192.168.1.50:8554/rov"   # Pi'nin IP adresi
 
 
+# OpenCV varsayılan olarak 30 sn bekler; kopan yayına o kadar geç dönmeyelim
+ZAMAN_ASIMLARI = [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 5000,
+                  cv2.CAP_PROP_READ_TIMEOUT_MSEC, 2000]
+
+
 class RTSPOkuyucu:
     """Arka planda okur, her zaman en yeni kareyi tutar."""
 
@@ -31,7 +36,7 @@ class RTSPOkuyucu:
 
     def _dongu(self):
         while self._calisiyor:
-            cap = cv2.VideoCapture(self.adres, cv2.CAP_FFMPEG)
+            cap = cv2.VideoCapture(self.adres, cv2.CAP_FFMPEG, ZAMAN_ASIMLARI)
             while self._calisiyor and cap.isOpened():
                 ok, kare = cap.read()
                 if not ok:

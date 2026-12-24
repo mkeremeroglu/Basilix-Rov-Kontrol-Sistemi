@@ -1,0 +1,42 @@
+{
+  "surum": 1,
+  "bloklar": [
+    {
+      "tip": "dal",
+      "metre": 5.0
+    },
+    {
+      "tip": "git",
+      "saniye": 10,
+      "yon": 270,
+      "hiz": 50
+    },
+    {
+      "tip": "sag",
+      "derece": 90
+    },
+    {
+      "tip": "git",
+      "saniye": 10,
+      "yon": null,
+      "hiz": 30
+    },
+    {
+      "tip": "in",
+      "metre": 0.5
+    },
+    {
+      "tip": "sol",
+      "derece": 90
+    },
+    {
+      "tip": "git",
+      "saniye": 10,
+      "yon": null,
+      "hiz": 30
+    },
+    {
+      "tip": "cik"
+    }
+  ]
+}

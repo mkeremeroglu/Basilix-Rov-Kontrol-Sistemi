@@ -228,6 +228,10 @@ class ArduinoKopru:
             time.sleep(0.05)
         return False
 
+    def arm_iste(self):
+        """Beklemeden ARM ister. Önce disarm() ile sıfırlanmış olmalı; sonuç telemetride."""
+        self._gonder({"a": 1})
+
     def disarm(self):
         self._sifirla_komutlar()
         self._gonder({"a": 0})
@@ -275,11 +279,15 @@ class ArduinoKopru:
                     "yaw": self._son_yaw, "heave": self._son_heave}
 
     # ---------- telemetri ----------
-    def derinlik_sifirla(self):
+    def derinlik_sifirla(self, en_cok=None):
+        """Şimdiki ham derinliği sıfır kabul eder. en_cok verilirse, ham değer
+        bundan büyükken reddeder (araç yüzeyde değil demektir)."""
         with self._durum_kilidi:
             d = self._durum.get("d")
-        if d is not None:
-            self._derinlik_ofset = d
+        if d is None or (en_cok is not None and abs(d) > en_cok):
+            return False
+        self._derinlik_ofset = d
+        return True
 
     def telemetri(self):
         with self._durum_kilidi:
