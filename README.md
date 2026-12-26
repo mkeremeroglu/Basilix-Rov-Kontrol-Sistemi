@@ -284,4 +284,3 @@ RPI_ARD/
   servis/                     Pi'de otomatik başlatma
 ```
 
-Geliştirici notları ve haberleşme protokolü: [CLAUDE.md](CLAUDE.md)
